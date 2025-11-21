@@ -1,0 +1,64 @@
+<?php
+include 'header.php';
+include 'db.php';
+?>
+
+<section class="community-header" style="text-align:center; margin: 2rem 0;">
+    <h1>Community Scores</h1>
+    <p>Local matches, scored by local players.</p>
+    <?php if (isset($_SESSION['user_id'])): ?>
+        <a href="add_match.php" class="btn btn-primary">Add Your Match Score</a>
+    <?php else: ?>
+        <p><a href="login.php">Login to add your match score!</a></p>
+    <?php endif; ?>
+</section>
+
+<?php
+// 1. Fetch all tournaments that have at least one match
+$sql_tournaments = "SELECT t.id, t.name FROM tournaments t JOIN community_matches cm ON t.id = cm.tournament_id GROUP BY t.id ORDER BY t.name ASC";
+$tournaments_result = $conn->query($sql_tournaments);
+
+if ($tournaments_result->num_rows > 0) {
+    // 2. Loop through each tournament
+    while ($tournament = $tournaments_result->fetch_assoc()) {
+?>
+        <section class="matches-section">
+            <h2 class="section-title"><?php echo htmlspecialchars($tournament['name']); ?></h2>
+            <div class="card-grid">
+                <?php
+                // 3. Fetch all matches for the current tournament
+                $tournament_id = $tournament['id'];
+                $sql_matches = "SELECT * FROM community_matches WHERE tournament_id = ? ORDER BY created_at DESC";
+                $stmt = $conn->prepare($sql_matches);
+                $stmt->bind_param("i", $tournament_id);
+                $stmt->execute();
+                $matches_result = $stmt->get_result();
+
+                while ($match = $matches_result->fetch_assoc()) {
+                ?>
+                    <article class="match-card">
+                        <div class="card-body">
+                            <div class="team">
+                                <span class="team-name"><?php echo htmlspecialchars($match['team_a_name']); ?></span>
+                                <span class="team-score"><?php echo htmlspecialchars($match['team_a_score']); ?></span>
+                            </div>
+                            <div class="team">
+                                <span class="team-name"><?php echo htmlspecialchars($match['team_b_name']); ?></span>
+                                <span class="team-score"><?php echo htmlspecialchars($match['team_b_score']); ?></span>
+                            </div>
+                        </div>
+                        <div class="card-footer">
+                            <p class="match-summary"><?php echo htmlspecialchars($match['result_summary']); ?></p>
+                        </div>
+                    </article>
+                <?php } ?>
+            </div>
+        </section>
+<?php
+    }
+} else {
+    echo '<p style="text-align:center;">No community matches have been added yet.</p>';
+}
+?>
+
+<?php include 'footer.php'; ?>

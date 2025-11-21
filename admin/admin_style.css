@@ -1,0 +1,92 @@
+/* --- Modern Admin Panel CSS --- */
+:root {
+    --pure-white:#fff;
+    --admin-bg: #1a1a2e;
+    --admin-surface: #16213e;
+    --admin-primary: #0f3460;
+    --admin-secondary: #e94560;
+    --admin-text: #e0e0e0;
+    --admin-text-muted: #a7a9be;
+    --admin-border: #2a3b5a;
+    --font-family: 'Roboto', sans-serif;
+}
+
+body {
+    background-color: var(--admin-bg);
+    color: var(--admin-text);
+    font-family: var(--font-family);
+    margin: 0;
+}
+
+.admin-wrapper {
+    display: flex;
+}
+
+/* Sidebar Navigation */
+.admin-sidebar {
+    width: 250px;
+    background-color: var(--admin-surface);
+    min-height: 100vh;
+    padding: 1.5rem;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.2);
+}
+.sidebar-header { text-align: center; margin-bottom: 2rem; }
+.sidebar-header h2 { color: #fff; margin: 0; font-weight: 500; }
+.sidebar-header .icon { color: var(--admin-secondary); }
+.sidebar-nav a {
+    display: block;
+    color: var(--admin-text-muted);
+    text-decoration: none;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+    transition: background-color 0.3s, color 0.3s;
+    font-weight: 500;
+}
+.sidebar-nav a:hover, .sidebar-nav a.active {
+    background-color: var(--admin-primary);
+    color: #fff;
+}
+.sidebar-nav a i { margin-right: 10px; width: 20px; text-align: center; }
+
+/* Main Content Area */
+.admin-main-content {
+    flex-grow: 1;
+    padding: 2rem;
+}
+.admin-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+.admin-header h1 { margin: 0; }
+.admin-card {
+    background-color: var(--admin-surface);
+    padding: 1.5rem;
+    border-radius: 12px;
+    border: 1px solid var(--admin-border);
+}
+
+/* Table Styles */
+.content-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9em;
+}
+.content-table thead tr {
+    background-color: var(--admin-primary);
+    color: #ffffff;
+    text-align: left;
+}
+.content-table th, .content-table td {
+    padding: 12px 15px;
+    border-bottom: 1px solid var(--admin-border);
+}
+.content-table tbody tr:last-of-type { border-bottom: none; }
+.content-table tbody tr:hover { background-color: var(--admin-primary); }
+.action-link-delete {
+    color: var(--admin-secondary);
+    text-decoration: none;
+    font-weight: bold;
+}

@@ -1,0 +1,339 @@
+/* --- Root Variables for Theming --- */
+:root {
+    --primary-color: #007BFF;
+    --primary-hover: #0056b3;
+    --background-color: #f4f7f9;
+    --card-bg-color: #ffffff;
+    --text-color: #333;
+    --border-color: #e0e0e0;
+    --shadow-color: rgba(0, 0, 0, 0.08);
+    --live-color: #dc3545;
+    --font-family: 'Roboto', sans-serif;
+}
+
+/* .btn-primary{
+    text-decoration: none;
+    padding: 1rem;
+    padding-left: 16px;
+    padding-right: 16px;
+    border-radius: .75rem;
+    color: white;
+    background: var(--primary-color);
+} */
+
+    /* button styling */
+
+.btn-logout {
+    display: inline-block;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 8px;
+    background-color: #007BFF; 
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.btn-logout:hover {
+    background-color: #0056b3; 
+    transform: translateY(-2px); 
+ } 
+ 
+.btn-primary {
+    display: inline-block;
+    padding: 12px 28px;
+    border: none;
+    border-radius: 8px;
+    background-image: linear-gradient(45deg, #6a11cb 0%, #2575fc 100%);
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: box-shadow 0.3s;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 10px 26px; 
+    border: 2px solid #007BFF; 
+    border-radius: 8px;
+    background-color: transparent;
+    color: #007BFF; 
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 10px 24px;
+    border: 2px solid #e94560;  /* Red/accent color border */
+    border-radius: 8px;
+    background-color: transparent;
+    color: #e94560; /* Red/accent text */
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.btn-primary:hover {
+    background-color: #8f8b8c; /* Fill with color on hover */
+    color: #ffffff; /* Text becomes white */
+}
+
+.btn-primary:hover {
+    background-color: #007BFF; /* Fill with blue on hover */
+    color: #ffffff; /* Text becomes white */
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 15px rgba(37, 117, 252, 0.7); 
+}
+
+
+/* --- Dark Mode Variables --- */
+body.dark-mode {
+    --background-color: #121212;
+    --card-bg-color: #1e1e1e;
+    --text-color: #e0e0e0;
+    --border-color: #333;
+    --shadow-color: rgba(0, 0, 0, 0.2);
+}
+
+/* --- General Styles & Resets --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* --- Navbar --- */
+.navbar {
+    background-color: var(--card-bg-color);
+    box-shadow: 0 2px 4px var(--shadow-color);
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.nav-logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+}
+.nav-menu { display: flex; list-style: none; gap: 2rem; }
+.nav-link { text-decoration: none; color: var(--text-color); font-weight: 500; transition: color 0.3s; }
+.nav-link:hover { color: var(--primary-color); }
+.nav-actions { display: flex; align-items: center; gap: 1rem; }
+.theme-toggle-btn {
+    background: none; border: none;
+    color: var(--text-color); font-size: 1.2rem;
+    cursor: pointer; transition: transform 0.3s;
+}
+.theme-toggle-btn:hover { transform: rotate(15deg); }
+.dark-mode .fa-sun { display: none; }
+.fa-moon { display: none; }
+.dark-mode .fa-moon { display: inline-block; }
+
+/* --- Main Content & Sections --- */
+main {
+    padding: 2rem 0;
+}
+.section-title {
+    margin-bottom: 1.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+    border-left: 4px solid var(--primary-color);
+    padding-left: 10px;
+}
+
+/* --- Card Layout (Grid) --- */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+/* --- Compact Match Card Style Fix --- */
+.match-card {
+    background-color: var(--card-bg-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.match-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px var(--shadow-color);
+}
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    background-color: rgba(0,0,0,0.03);
+}
+.dark-mode .card-header {
+    background-color: rgba(255,255,255,0.05);
+}
+.match-status.live { color: var(--live-color); font-weight: 700; }
+.card-body {
+    padding: 1rem 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    flex-grow: 1;
+}
+.team {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.team-logo {
+    width: 24px; /* Smaller logo */
+    height: 24px;
+    object-fit: cover;
+    margin-right: 10px;
+}
+.team-name {
+    flex-grow: 1;
+    font-size: 1rem;
+    font-weight: 500;
+}
+.team-score { font-size: 1rem; font-weight: 700; }
+.vs { text-align: center; font-weight: 700; color: var(--primary-color); }
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.85em;
+    border-top: 1px solid var(--border-color);
+}
+.match-summary { opacity: 0.8; }
+.btn-details { text-decoration: none; color: var(--primary-color); font-weight: 500; transition: color 0.3s; }
+.btn-details:hover { color: var(--primary-hover); }
+
+/* --- Footer --- */
+.footer {
+    background-color: var(--card-bg-color);
+    border-top: 1px solid var(--border-color);
+    padding: 2rem 0;
+    text-align: center;
+    margin-top: 2rem;
+}
+
+
+/* --- Original Match Card Style (Restored) --- */
+
+.match-card {
+    background-color: var(--card-bg-color);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px var(--shadow-color);
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid var(--border-color);
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    background-color: rgba(0,0,0,0.03);
+}
+
+.card-body {
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.team {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.team-logo {
+    width: 40px;
+    height: 40px;
+    object-fit: cover;
+    border-radius: 50%;
+}
+
+.team-name {
+    flex-grow: 1;
+    font-size: 1.1rem;
+    font-weight: 500;
+}
+
+.team-score {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.card-footer {
+    padding: 1rem 1.5rem;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* --- Compact Match Card Style --- */
+
+.match-card .card-body {
+    padding: 1rem 1.25rem; /* Reduce top/bottom and left/right padding */
+    gap: 0.5rem;          /* Reduce the space between the two team rows */
+}
+
+.match-card .team {
+    /* Ensures team name and score are on the same line and spaced out */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.match-card .card-footer {
+    padding: 0.75rem 1.25rem; /* Reduce footer padding */
+    font-size: 0.85em;      /* Make footer text slightly smaller */
+}
